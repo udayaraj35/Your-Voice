@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an improvement
+title: "feature: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy and consent considerations
+      description: Voice data must not be collected without separate, informed consent.

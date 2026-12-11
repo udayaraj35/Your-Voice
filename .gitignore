@@ -1,0 +1,8 @@
+.cache/
+__pycache__/
+*.wav
+*.mp3
+*.m4a
+.env
+.env.*
+!.env.example
