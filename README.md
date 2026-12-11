@@ -4,6 +4,8 @@
 
 ![Your Voice logo](assets/your-voice-logo.svg)
 
+**Live website:** <https://udayaraj35.github.io/Your-Voice/>
+
 ## What works today
 
 - Guided five-prompt recording in English and Nepali.
@@ -20,6 +22,10 @@
 The static website does not train a voice clone, synthesize new speech in the recorded speaker’s voice, authenticate visitors, sync data between devices, or connect to AI providers. The browser’s built-in text-to-speech voice is not the visitor’s recorded voice. Real voice cloning requires a separate model runtime and compute; free static hosting cannot run that service.
 
 There is no API-key vault or advanced AI agent in this release. Do not paste provider keys into this page. A production account/API service would need a secure backend, authentication, abuse prevention, deletion guarantees, and a model/provider with appropriate licensing for the intended use.
+
+## Use a voice with another AI agent
+
+The current site only keeps raw recordings in the browser that made them. It does not create a reusable voice model or a Your Voice voice ID, and other AI agents cannot access these recordings. For an integration overview and the required provider, voice ID, API, and backend pieces, see [VOICE_INTEGRATION.md](VOICE_INTEGRATION.md). There is no unlimited-use promise: voice generation providers impose quotas, rate limits, or usage charges, and self-hosted models require compute.
 
 Audio clips are stored only in IndexedDB in the browser profile that records them. Preferences stay in that browser’s local storage. Nothing is uploaded or placed in Git. Other users of the same browser profile may access clips. Browser site-data cleanup can erase them. Use the in-app delete controls. Record only your own voice or a voice for which the speaker gave explicit permission.
 
@@ -51,7 +57,7 @@ py -m http.server 8000
 
 Replace `OWNER/REPOSITORY` with the final repository path.
 
-The included Pages workflow publishes the repository root on pushes to `main`. Enable **GitHub Actions** as the Pages source in repository settings after creating the remote repository.
+The included Pages workflow publishes the repository root on pushes to `main`. The live site is [https://udayaraj35.github.io/Your-Voice/](https://udayaraj35.github.io/Your-Voice/).
 
 ## Project structure
 
@@ -61,7 +67,7 @@ The included Pages workflow publishes the repository root on pushes to `main`. E
 - `sw.js` — offline static asset cache
 - `assets/` — Your Voice logo and favicon
 - `.github/workflows/pages.yml` — GitHub Pages deployment
-- `PAPERCLIP_BRIEF.md` — product goals and the Paperclip handoff brief
+- `VOICE_INTEGRATION.md` — requirements and limits for connecting voice output to other AI agents
 
 ## Privacy and consent
 

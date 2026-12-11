@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Voice IDs and AI integrations — Your Voice</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{background:#f6f7f4;color:#17211e;font:16px/1.65 system-ui,sans-serif;margin:0}.wrap{max-width:820px;margin:0 auto;padding:36px 22px 70px}.brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}.brand img{width:190px;height:auto}.brand a,.back{color:#316b53;font-weight:700;text-decoration:none}.hero,.card{background:white;border:1px solid #e6e9e5;border-radius:16px;padding:24px;margin:16px 0}.hero{background:#203d30;color:white}.hero p{color:#d0ded3}.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#d8f07a}.hero h1{font-size:clamp(28px,6vw,42px);line-height:1.15;margin:10px 0}.status{border-left:4px solid #d8a44f;background:#fbf6eb;padding:14px 16px;border-radius:8px}.status strong{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{margin:0;padding:18px}.card h3{margin:0 0 8px;font-size:17px}.card p,.card li{color:#56665b}.card ol,.card ul{padding-left:22px}.muted{color:#75817b}.flow{font-family:ui-monospace,monospace;background:#eff4ed;border-radius:10px;padding:15px;overflow-wrap:anywhere}.back{display:inline-block;margin-top:24px}@media(max-width:620px){.wrap{padding:24px 16px 50px}.grid{grid-template-columns:1fr}.hero,.card{padding:19px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand"><a href="./" aria-label="Your Voice home"><img src="assets/your-voice-logo.svg" alt="Your Voice"></a><a href="https://github.com/udayaraj35/Your-Voice">Open-source repo ↗</a></header>
+    <section class="hero">
+      <div class="tag">Voice ID · API · AI agent setup</div>
+      <h1>Use a voice with another AI agent</h1>
+      <p>यो पेजले अहिले के उपलब्ध छ र आफ्नो आवाजलाई अर्को AI agent मा चलाउन के चाहिन्छ भन्ने बताउँछ।</p>
+    </section>
+    <section class="status">
+      <strong>Current Your Voice site: local recordings only</strong>
+      The website stores raw samples in this browser. It does not train a voice clone, upload recordings, issue a voice ID, or provide a speech API. There is no Your Voice ID to paste into an AI agent yet. Browser speech playback uses a voice installed on your device, not the recordings.
+      <br><br><b>अहिले:</b> रेकर्डिङ तपाईंको browser मै रहन्छ। Voice clone, provider voice ID, वा API तयार भएको छैन।
+    </section>
+    <section class="card" style="margin-top:16px">
+      <h2>What a working integration needs</h2>
+      <ol>
+        <li><b>Voice model / TTS provider:</b> A provider or self-hosted model that supports the target language and permitted voice cloning. Follow its sample-quality and duration requirements; four or five clips do not guarantee a good clone.</li>
+        <li><b>Speaker consent:</b> Explicit permission to create and use the voice, with clear retention and deletion controls.</li>
+        <li><b>Provider voice ID:</b> The provider returns an ID after enrollment. It works within that provider; there is no universal voice ID shared by all AI services.</li>
+        <li><b>TTS API access:</b> An endpoint that accepts text plus the provider's voice ID and returns audio or an audio stream.</li>
+        <li><b>Secure backend:</b> User accounts, consent records, encrypted storage, audio upload/deletion, and provider API keys kept server-side. Never put API keys in this public website or browser code.</li>
+        <li><b>AI agent connector:</b> Each agent must be configured to send generated reply text to the TTS API and play its returned audio. Compatibility needs to be built and checked for each agent.</li>
+      </ol>
+      <p><b>साधारण flow:</b> AI agent ले जवाफको text बनाउँछ → सुरक्षित server ले text र provider voice ID TTS API मा पठाउँछ → फर्केको audio agent ले बजाउँछ।</p>
+    </section>
+    <section class="grid" style="margin-top:16px">
+      <article class="card"><h3>Typical request flow</h3><p class="flow">AI reply text → Your Voice backend → TTS provider + provider voice ID → audio → AI agent/user</p><p class="muted">A voice ID alone does not generate audio; the provider API or a hosted model is also required.</p></article>
+      <article class="card"><h3>Can it be unlimited?</h3><p>No service can promise unlimited, uninterrupted generation. Hosted providers may have quotas, rate limits, prices, and usage rules. Self-hosting still needs compute, electricity/cloud capacity, monitoring, and operating costs.</p><p><b>Unlimited use guarantee दिन सकिँदैन।</b> Provider quota र खर्च वा आफ्नै server को capacity लाग्छ।</p></article>
+    </section>
+    <section class="card" style="margin-top:16px"><h2>What you can do now</h2><p>Record, replay, and delete samples on the same browser/device at Your Voice. They are not sent to other AI services. Do not upload sensitive voice samples unless you have permission and understand the provider's storage and deletion terms.</p><p>अहिले यही website मा sample record, play, र delete गर्न सक्नुहुन्छ। अर्को AI मा चलाउने feature तयार छैन।</p></section>
+    <a class="back" href="./">← Back to Your Voice</a>
+  </main>
+</body>
+</html>
