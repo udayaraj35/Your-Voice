@@ -6,3 +6,10 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+/paperclip/
+/.paperclip-data/
+
+
+/.pnpm-store/
+/paperclip-master.zip

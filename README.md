@@ -1,26 +1,29 @@
 # Your Voice
 
-**Your recordings, kept close.** Your Voice is an open-source, browser-only voice workspace for guided sample recording, private voice preferences, and speech playback.
+**Your recordings, kept close.** Your Voice is an open-source, browser-only voice workspace for guided sample recording, private voice preferences, and speech playback. The current release is a useful local prototype; it is not an account-based hosted voice cloning service.
 
 ![Your Voice logo](assets/your-voice-logo.svg)
 
 ## What works today
 
 - Guided five-prompt recording in English and Nepali.
-- Browser microphone capture asks for echo cancellation, noise suppression, and automatic gain control when supported.
+- Browser microphone capture requests echo cancellation, noise suppression, and automatic gain control when supported. Results depend on the browser and device.
 - Sample playback and individual or bulk deletion.
+- Each clip keeps its prompt, optional profile name, and recording date in the local browser database.
 - Local language, speaking-style, and pace preferences.
 - Text-to-speech using a voice already installed in the visitor’s browser/device.
 - Offline static app shell when served on HTTPS or localhost.
-- No account, external API key, paid service, or npm package is required for these browser-only features.
+- No account, external API key, paid service, or npm package is required for these browser-only features. The page uses system fonts and makes no analytics calls.
 
 ## What this project does not do
 
 The static website does not train a voice clone, synthesize new speech in the recorded speaker’s voice, authenticate visitors, sync data between devices, or connect to AI providers. The browser’s built-in text-to-speech voice is not the visitor’s recorded voice. Real voice cloning requires a separate model runtime and compute; free static hosting cannot run that service.
 
+There is no API-key vault or advanced AI agent in this release. Do not paste provider keys into this page. A production account/API service would need a secure backend, authentication, abuse prevention, deletion guarantees, and a model/provider with appropriate licensing for the intended use.
+
 Audio clips are stored only in IndexedDB in the browser profile that records them. Preferences stay in that browser’s local storage. Nothing is uploaded or placed in Git. Other users of the same browser profile may access clips. Browser site-data cleanup can erase them. Use the in-app delete controls. Record only your own voice or a voice for which the speaker gave explicit permission.
 
-The microphone requests browser noise suppression where supported; this is not AI denoising. Recording requires HTTPS or localhost and microphone permission.
+The microphone requests browser noise suppression where supported; this is not AI denoising or post-processing. Recording requires HTTPS or localhost, a compatible browser, and microphone permission. Voice synthesis availability and Nepali voice quality vary by installed device voices.
 
 ## Run locally
 
@@ -31,6 +34,8 @@ py -m http.server 8000
 ```
 
 Open <http://localhost:8000>. Microphone access may not be available from a `file://` URL.
+
+Alternatively, run any local static HTTP server from the repository root. No install or build step is needed.
 
 ## Publish with GitHub Pages
 
@@ -46,6 +51,8 @@ py -m http.server 8000
 
 Replace `OWNER/REPOSITORY` with the final repository path.
 
+The included Pages workflow publishes the repository root on pushes to `main`. Enable **GitHub Actions** as the Pages source in repository settings after creating the remote repository.
+
 ## Project structure
 
 - `index.html` — dashboard and app shell
@@ -54,10 +61,24 @@ Replace `OWNER/REPOSITORY` with the final repository path.
 - `sw.js` — offline static asset cache
 - `assets/` — Your Voice logo and favicon
 - `.github/workflows/pages.yml` — GitHub Pages deployment
+- `PAPERCLIP_BRIEF.md` — product goals and the Paperclip handoff brief
 
 ## Privacy and consent
 
 Before microphone capture, users must confirm that they own the voice or have the speaker’s explicit permission. This checkbox is not identity verification. This app intentionally has no shared voice archive and does not retain visitors’ audio on a central server. There is no “train on all users forever” feature.
+
+The browser stores recordings in IndexedDB and preferences in local storage for that browser profile. They do not sync across devices and can be removed using **Delete all local voice data** or the browser’s site-data controls. Avoid recording on shared devices.
+
+## Verify the app
+
+There is no test/build toolchain to install. Basic JavaScript syntax checks can be run with Node.js:
+
+```bash
+node --check app.js
+node --check sw.js
+```
+
+For a manual smoke check, serve the repository on `localhost`, open the page, verify the sample count and profile controls, create a voice profile, record at least four prompts with microphone permission, play and delete a clip, try browser speech synthesis, then delete all local recordings and reload. Microphone and speech results depend on the test device/browser.
 
 ## License
 
