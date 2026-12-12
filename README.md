@@ -15,19 +15,24 @@
 - Local language, speaking-style, and pace preferences.
 - Text-to-speech using a voice already installed in the visitor’s browser/device.
 - Offline static app shell when served on HTTPS or localhost.
+- Public bug reports and community fixes through GitHub Issues and pull requests.
 - No account, external API key, paid service, or npm package is required for these browser-only features. The page uses system fonts and makes no analytics calls.
 
 ## What this project does not do
 
 The static website does not train a voice clone, synthesize new speech in the recorded speaker’s voice, authenticate visitors, sync data between devices, or connect to AI providers. The browser’s built-in text-to-speech voice is not the visitor’s recorded voice. Real voice cloning requires a separate model runtime and compute; free static hosting cannot run that service.
 
-There is no API-key vault or advanced AI agent in this release. Do not paste provider keys into this page. A production account/API service would need a secure backend, authentication, abuse prevention, deletion guarantees, and a model/provider with appropriate licensing for the intended use.
+There is no API-key vault or advanced AI agent in this release. Do not paste provider keys into this page. The current GitHub Pages deployment has no account backend: sign-in and signed-in member counts are disabled there. An optional Cloudflare Pages Functions + D1 backend is prepared in this repository; it still needs a Cloudflare project, D1 database, and GitHub App secrets before it can run.
+
+## Accounts, activity numbers, and problem reports
+
+The home page shows public GitHub bug counts, site capability checks, and links to report or fix problems. Anonymous visitors are not tracked. Signed-in member and active-user numbers only become available after the optional backend is deployed; they count GitHub accounts that sign in, not every visitor. See [AUTH_AND_METRICS.md](AUTH_AND_METRICS.md) for what is stored and how to configure sign-in. Users can use a Gmail-linked GitHub account; Your Voice does not ask for Gmail credentials or store email addresses.
 
 ## Use a voice with another AI agent
 
 The current site keeps recordings in the browser that made them and can compress them locally. It does not create a reusable voice model or a Your Voice voice ID, and other AI agents cannot access these recordings. For an integration overview and the required provider, voice ID, API, and backend pieces, see [VOICE_INTEGRATION.md](VOICE_INTEGRATION.md). There is no unlimited-use promise: voice generation providers impose quotas, rate limits, or usage charges, and self-hosted models require compute.
 
-Audio clips are stored only in IndexedDB in the browser profile that records them. Preferences stay in that browser’s local storage. Nothing is uploaded or placed in Git. Other users of the same browser profile may access clips. Browser site-data cleanup can erase them. Use the in-app delete controls. Record only your own voice or a voice for which the speaker gave explicit permission.
+Audio clips are stored only in IndexedDB in the browser profile that records them. Preferences stay in that browser’s local storage. Voice audio is never sent to the optional account backend or placed in Git. That backend stores only a GitHub account ID, login name, and activity timestamps for people who sign in. Other users of the same browser profile may access local clips. Browser site-data cleanup can erase them. Use the in-app delete controls. Record only your own voice or a voice for which the speaker gave explicit permission.
 
 The microphone requests browser noise suppression where supported; this is not AI denoising or post-processing. Recording requires HTTPS or localhost, a compatible browser, and microphone permission. Voice synthesis availability and language quality vary by installed device voices.
 
@@ -67,7 +72,9 @@ The included Pages workflow publishes the repository root on pushes to `main`. T
 - `sw.js` — offline static asset cache
 - `assets/` — Your Voice logo and favicon
 - `.github/workflows/static.yml` — GitHub Pages deployment
+- `functions/` and `migrations/` — optional Cloudflare Pages account and activity-count backend
 - `VOICE_INTEGRATION.md` — requirements and limits for connecting voice output to other AI agents
+- `AUTH_AND_METRICS.md` — GitHub sign-in, privacy, counts, and backend setup
 
 ## Privacy and consent
 
@@ -82,6 +89,7 @@ There is no test/build toolchain to install. Basic JavaScript syntax checks can 
 ```bash
 node --check app.js
 node --check sw.js
+node --test tests/auth.test.js
 ```
 
 For a manual smoke check, serve the repository on `localhost`, open the page, verify the sample count and profile controls, create a voice profile, record at least four prompts with microphone permission, play and delete a clip, try browser speech synthesis, then delete all local recordings and reload. Microphone and speech results depend on the test device/browser.

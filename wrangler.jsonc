@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "your-voice",
+  "pages_build_output_dir": ".",
+  "compatibility_date": "2026-12-12",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "your-voice",
+      "database_id": "replace-with-your-cloudflare-d1-database-id",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
