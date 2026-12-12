@@ -2,7 +2,7 @@
 
 ## Current status
 
-The public Your Voice website is a browser-only recorder and speech playback prototype. It stores original audio clips in IndexedDB on the visitor's device. It does **not** train or host a voice clone, upload the clips, issue a Your Voice voice ID, provide a TTS API, or connect to third-party agents. Browser text-to-speech uses a voice installed on that device, not the recordings.
+The public Your Voice website is a browser-only recorder and speech playback prototype. It stores audio clips in IndexedDB on the visitor's device and can compress them locally where browser support allows. It does **not** train or host a voice clone, upload the clips, issue a Your Voice voice ID, provide a TTS API, or connect to third-party agents. Browser text-to-speech uses a voice installed on that device, not the recordings.
 
 So today, there is no voice ID or API URL to paste into Claude, ChatGPT, Paperclip, OpenClaw, or another agent. The audio recorded on one browser is not available to those services.
 

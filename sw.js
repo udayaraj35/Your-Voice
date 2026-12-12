@@ -1,4 +1,4 @@
-const CACHE='your-voice-static-v1';
+const CACHE='your-voice-static-v2';
 const FILES=['./','./index.html','./integration.html','./style.css','./app.js','./manifest.webmanifest','./assets/favicon.svg','./assets/your-voice-logo.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));

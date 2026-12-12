@@ -8,9 +8,9 @@
 
 ## What works today
 
-- Guided five-prompt recording in English and Nepali.
+- Five guided prompts in English, Nepali, Hindi, Spanish, French, German, Arabic, and Japanese; choose a language or auto-detect from the browser setting.
 - Browser microphone capture requests echo cancellation, noise suppression, and automatic gain control when supported. Results depend on the browser and device.
-- Sample playback and individual or bulk deletion.
+- 10-second, 15-second, or 1-minute recording, supported audio-file import, sample playback, and individual or bulk deletion. New recordings use a low audio bitrate where supported; existing clips can be compressed locally.
 - Each clip keeps its prompt, optional profile name, and recording date in the local browser database.
 - Local language, speaking-style, and pace preferences.
 - Text-to-speech using a voice already installed in the visitor’s browser/device.
@@ -25,11 +25,11 @@ There is no API-key vault or advanced AI agent in this release. Do not paste pro
 
 ## Use a voice with another AI agent
 
-The current site only keeps raw recordings in the browser that made them. It does not create a reusable voice model or a Your Voice voice ID, and other AI agents cannot access these recordings. For an integration overview and the required provider, voice ID, API, and backend pieces, see [VOICE_INTEGRATION.md](VOICE_INTEGRATION.md). There is no unlimited-use promise: voice generation providers impose quotas, rate limits, or usage charges, and self-hosted models require compute.
+The current site keeps recordings in the browser that made them and can compress them locally. It does not create a reusable voice model or a Your Voice voice ID, and other AI agents cannot access these recordings. For an integration overview and the required provider, voice ID, API, and backend pieces, see [VOICE_INTEGRATION.md](VOICE_INTEGRATION.md). There is no unlimited-use promise: voice generation providers impose quotas, rate limits, or usage charges, and self-hosted models require compute.
 
 Audio clips are stored only in IndexedDB in the browser profile that records them. Preferences stay in that browser’s local storage. Nothing is uploaded or placed in Git. Other users of the same browser profile may access clips. Browser site-data cleanup can erase them. Use the in-app delete controls. Record only your own voice or a voice for which the speaker gave explicit permission.
 
-The microphone requests browser noise suppression where supported; this is not AI denoising or post-processing. Recording requires HTTPS or localhost, a compatible browser, and microphone permission. Voice synthesis availability and Nepali voice quality vary by installed device voices.
+The microphone requests browser noise suppression where supported; this is not AI denoising or post-processing. Recording requires HTTPS or localhost, a compatible browser, and microphone permission. Voice synthesis availability and language quality vary by installed device voices.
 
 ## Run locally
 
@@ -66,7 +66,7 @@ The included Pages workflow publishes the repository root on pushes to `main`. T
 - `app.js` — recording, local storage, speech, and helper actions
 - `sw.js` — offline static asset cache
 - `assets/` — Your Voice logo and favicon
-- `.github/workflows/pages.yml` — GitHub Pages deployment
+- `.github/workflows/static.yml` — GitHub Pages deployment
 - `VOICE_INTEGRATION.md` — requirements and limits for connecting voice output to other AI agents
 
 ## Privacy and consent
